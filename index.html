@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Junaid Ul Haque | Frontend Web Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #7c3aed;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
+      --success: #10b981;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+      color: var(--gray);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 20px -3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Header & Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(to right, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(to right, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+      bottom: -50px;
+      left: -50px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero .btn {
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    /* About Section */
+    .about {
+      background-color: white;
+    }
+
+    .about p {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+    }
+
+    /* Services Section */
+    .services {
+      background-color: #f8fafc;
+    }
+
+    .service-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-box div {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-bottom: 4px solid transparent;
+    }
+
+    .service-box div:hover {
+      transform: translateY(-10px);
+      border-bottom: 4px solid var(--primary);
+    }
+
+    /* Projects Section */
+    .projects {
+      background-color: white;
+    }
+
+    .project-note {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 3rem;
+    }
+
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .projects-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .projects-list::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .projects-list a {
+      display: block;
+      background: #f1f5f9;
+      padding: 1.2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+
+    .projects-list a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateX(5px);
+    }
+
+    /* Contact Section */
+    .contact {
+      background-color: #f8fafc;
+    }
+
+    .contact-note {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .contact-info, .social-links {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info p, .social-links a {
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .social-links a {
+      padding: 0.8rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-links a i {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .social-links a:hover i {
+      color: white;
+    }
+
+    .address {
+      font-style: italic;
+      color: var(--gray);
+      border-left: 3px solid var(--primary);
+      padding-left: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    footer p {
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+      
+      h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.3rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      section {
+        padding: 3rem 0;
+      }
+      
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .service-box, .projects-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-info, .social-links {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero, .about, .services, .projects, .contact {
+      animation: fadeIn 1s ease-out;
+    }
+
+    /* Badge for project count */
+    .badge {
+      display: inline-block;
+      background: var(--success);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* Enhanced About Section Styles */
+    .about-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .profile-img-container {
+      flex: 0 0 auto;
+    }
+    
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .bio-text {
+      flex: 1;
+      max-width: 600px;
+    }
+    
+    .animated-counter {
+      display: inline-block;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    
+    /* Enhanced Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+    
+    /* Mobile menu button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: var(--dark);
+      margin: 3px 0;
+      transition: var(--transition);
+    }
+    
+    /* Enhanced Project List */
+    .projects-list-enhanced {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .projects-list-enhanced::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .projects-list-enhanced::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    .project-item {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .project-item:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateX(5px);
+    }
+    
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    
+    .project-item:hover .project-link {
+      color: white;
+    }
+    
+    /* Enhanced Contact Section */
+    .contact-form {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--gray-light);
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 2rem;
+        transition: var(--transition);
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Junaid<span style="color: var(--secondary)">.</span></div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>I Build High-Converting Websites 🚀</h1>
+      <p>Frontend Web Developer | <span class="badge">60+ Live Projects</span> | HTML • CSS • JavaScript</p>
+      <a href="https://wa.me/923359033554" class="btn" target="_blank">
+        <i class="fab fa-whatsapp"></i> Hire Me on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <div class="profile-img-container">
+          <img src="C:/Users/pc/Documents/Junaid_Professional_Cv_30_January_Updates_2026_0001/Junaid_Profile_Pictures_0001.jpeg" 
+               alt="Junaid Ul Haque - Frontend Web Developer" 
+               class="profile-img">
+        </div>
+        <div class="bio-text">
+          <p>
+            I'm Junaid Ul Haque Sheikh, a Frontend Web Developer from Karachi, Pakistan.
+            I specialize in creating modern, fast, and responsive websites for
+            businesses, startups, and personal brands. With a focus on clean code and
+            user experience, I bring ideas to life with <span class="animated-counter"><span id="projectCounter">0</span>+ Live Projects</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="container">
+      <h2>Services I Offer</h2>
+      <div class="service-box">
+        <div><i class="fas fa-rocket"></i> Landing Page Design</div>
+        <div><i class="fas fa-briefcase"></i> Business Websites</div>
+        <div><i class="fas fa-shopping-cart"></i> E-commerce UI</div>
+        <div><i class="fas fa-user-tie"></i> Portfolio Websites</div>
+        <div><i class="fas fa-paint-brush"></i> Website Redesign</div>
+        <div><i class="fas fa-tachometer-alt"></i> Speed & UI Optimization</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+<section class="projects">
+  <h2>Completed Live Projects (60+)</h2>
+  <p class="project-note">
+    All projects are live and deployed on Netlify, Vercel & GitHub Pages.
+  </p>
+
+  <div class="projects-list">
+
+    <a href="https://moonlit-duckanoo-b8a918.netlify.app/" target="_blank">AI Landing Page – Moonlit Duckanoo</a>
+    <a href="https://chic-stardust-08d938.netlify.app/" target="_blank">Modern Business Website – Chic Stardust</a>
+    <a href="https://physical-ai-humanoid-robotics-essen.vercel.app/" target="_blank">Physical AI & Humanoid Robotics</a>
+    <a href="https://flourishing-platypus-b3d953.netlify.app/" target="_blank">Creative Landing Page – Platypus</a>
+    <a href="https://joyful-semolina-af9f7f.netlify.app/" target="_blank">Startup Website – Joyful Semolina</a>
+    <a href="https://physical-ai-handbook.vercel.app/" target="_blank">Physical AI Handbook</a>
+    <a href="https://symphonious-sunshine-5d07a9.netlify.app/" target="_blank">Portfolio Website – Sunshine</a>
+    <a href="https://cerulean-gingersnap-54fbfd.netlify.app/" target="_blank">Corporate Website – Gingersnap</a>
+    <a href="https://glistening-centaur-6c28c2.netlify.app/" target="_blank">Creative UI – Centaur</a>
+    <a href="https://elaborate-cobbler-1e5dfd.netlify.app/" target="_blank">Business Landing Page – Cobbler</a>
+    <a href="https://admirable-donut-837f32.netlify.app/" target="_blank">Modern UI Website – Donut</a>
+    <a href="https://courageous-genie-ba514c.netlify.app/" target="_blank">GenAI Landing Page</a>
+    <a href="https://bucolic-palmier-32bf39.netlify.app/" target="_blank">Palmier Business Website</a>
+    <a href="https://physical-ai-and-humanoid-robotics-t-two.vercel.app/" target="_blank">Physical AI – Version 2</a>
+    <a href="https://physical-ai-book-ashy.vercel.app/" target="_blank">Physical AI Book</a>
+    <a href="https://storied-lamington-cc9bb7.netlify.app/" target="_blank">Storytelling Website – Lamington</a>
+    <a href="https://eclectic-pudding-a640fd.netlify.app/" target="_blank">Creative Landing Page – Pudding</a>
+    <a href="https://minahilf.github.io/HACKATHON-I-PHYSICAL-AI-HUMANOID/" target="_blank">Hackathon Project – Physical AI</a>
+    <a href="https://hackathon-book-chi.vercel.app/" target="_blank">Hackathon Book Website</a>
+    <a href="https://todo-hackathon-ii-1qkg.vercel.app/" target="_blank">Todo App – Hackathon II</a>
+    <a href="https://physical-ai-humanoid-robotics-blond-eta.vercel.app/" target="_blank">Humanoid Robotics – ETA</a>
+    <a href="https://ibraz94.github.io/physical-ai-and-humanoid.../" target="_blank">AI & Humanoid Robotics (GitHub)</a>
+    <a href="https://gregarious-pithivier-bfe7e1.netlify.app/" target="_blank">Landing Page – Pithivier</a>
+    <a href="https://marvelous-truffle-47a7a8.netlify.app/" target="_blank">Truffle Creative Website</a>
+    <a href="https://teknofest-pakistan.vercel.app/" target="_blank">Teknofest Pakistan Website</a>
+    <a href="https://my-book-five-liart.vercel.app/" target="_blank">Online Book Website</a>
+
+    <!-- MAX GREEN SKILLS PROJECTS -->
+    <a href="https://maxgreenskills0001.netlify.app/" target="_blank">Max Green Skills – 01</a>
+    <a href="https://maxgreenskills0002.netlify.app/" target="_blank">Max Green Skills – 02</a>
+    <a href="https://maxgreenskills0003.netlify.app/" target="_blank">Max Green Skills – 03</a>
+    <a href="https://maxgreenskills0004.netlify.app/" target="_blank">Max Green Skills – 04</a>
+    <a href="https://maxgreenskills0005.netlify.app/" target="_blank">Max Green Skills – 05</a>
+    <a href="https://maxgreenskills0006.netlify.app/" target="_blank">Max Green Skills – 06</a>
+    <a href="https://maxgreenskills0007.netlify.app/" target="_blank">Max Green Skills – 07</a>
+    <a href="https://maxgreenskills0008.netlify.app/" target="_blank">Max Green Skills – 08</a>
+    <a href="https://maxgreenskills0009.netlify.app/" target="_blank">Max Green Skills – 09</a>
+    <a href="https://maxgreenskills0010.netlify.app/" target="_blank">Max Green Skills – 10</a>
+    <a href="https://maxgreenskills0011.netlify.app/" target="_blank">Max Green Skills – 11</a>
+    <a href="https://maxgreenskills0012.netlify.app/" target="_blank">Max Green Skills – 12</a>
+    <a href="https://maxgreenskills0013.netlify.app/" target="_blank">Max Green Skills – 13</a>
+    <a href="https://maxgreenskills0014.netlify.app/" target="_blank">Max Green Skills – 14</a>
+
+    <a href="https://muhammadhaseebamjad-portfolio.netlify.app/" target="_blank">Client Portfolio Website</a>
+    <a href="https://mystery-skills.netlify.app/mystery-skills-flash.html" target="_blank">Mystery Skills Website</a>
+    <a href="https://shoesswebsite.netlify.app/" target="_blank">Shoes E-commerce Website</a>
+    <a href="https://frontend-of-todo.vercel.app/" target="_blank">Frontend Todo App</a>
+
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Contact & Social Links</h2>
+      <p class="contact-note">
+        Interested in working together? Let’s connect and build something amazing.
+      </p>
+
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3><i class="fas fa-address-card"></i> Contact Details</h3>
+          <p><strong>Name:</strong> Junaid Ul Haque Sheikh</p>
+          <p><strong>Role:</strong> Frontend Web Developer (Intern / Trainee)</p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/923359033554" target="_blank">+92 335 9033554</a></p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/923343046525" target="_blank">+92 334 3046525</a></p>
+          <p><strong>Location:</strong> Karachi, Pakistan</p>
+          <p class="address">
+            Shaheed Makdhoom Bilawal Society, Near Safoora Chowrangi
+          </p>
+        </div>
+
+        <div class="social-links">
+          <h3><i class="fas fa-globe"></i> Social Profiles</h3>
+          <a href="https://www.facebook.com/reel/1593548118453074/" target="_blank">
+            <i class="fab fa-facebook"></i> Facebook Reel
+          </a>
+          <a href="https://www.facebook.com/stories/161445889334255/" target="_blank">
+            <i class="fab fa-facebook"></i> Facebook Story
+          </a>
+          <a href="https://www.tiktok.com/@junaid.ul.haque.s65" target="_blank">
+            <i class="fab fa-tiktok"></i> TikTok Profile 1
+          </a>
+          <a href="https://www.tiktok.com/@junaidsheikh0002" target="_blank">
+            <i class="fab fa-tiktok"></i> TikTok Profile 2
+          </a>
+          <a href="https://www.linkedin.com/posts/max-green-592218383_hackathon-ii-phase-ii-the-evolution-of-todo-activity-7411298642424373248-vfny" target="_blank">
+            <i class="fab fa-linkedin"></i> LinkedIn Activity
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Junaid Ul Haque Sheikh | Frontend Developer</p>
+      <p style="font-size: 0.9rem; margin-top: 0.5rem;">Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <script>
+    // Back to top button functionality
+    const backToTopButton = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.classList.add('active');
+      } else {
+        backToTopButton.classList.remove('active');
+      }
+    });
+    
+    backToTopButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Add hover effect to service boxes
+    document.querySelectorAll('.service-box div').forEach(box => {
+      box.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px)';
+      });
+      
+      box.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+    
+    // Simple counter animation for project count
+    const badge = document.querySelector('.badge');
+    if (badge) {
+      badge.textContent = '0+ Live Projects';
+      
+      let count = 0;
+      const target = 60;
+      const increment = target / 50; // Will reach target in 50 steps
+      
+      const counter = setInterval(() => {
+        count += increment;
+        if (count >= target) {
+          count = target;
+          clearInterval(counter);
+        }
+        badge.textContent = Math.floor(count) + '+ Live Projects';
+      }, 30);
+    }
+  </script>
+</body>
+</html>
